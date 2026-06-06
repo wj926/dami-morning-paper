@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모닝논문 · 키워드 데일리 논문 다이제스트</title>
+<style>
+:root{--navy:#0b2a4a;--navy2:#1f4f82;--ink:#1a202c;--mut:#64748b;--line:#e2e8f0;--cyan:#0e7490;--cyan-bg:#cffafe;--amber:#b45309;--star:#f59e0b;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfe;color:var(--ink);font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6}
+.top{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:13px 20px}.top b{color:#7fd1ff}
+.top a{color:#cfe0f5;font-size:12.5px;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 11px;font-weight:700}
+.top .me{margin-left:auto;font-size:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 13px;font-weight:700}
+.subbtn{font-size:12.5px;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;border:1px solid;transition:filter .12s}
+.subbtn.on{background:#dcfce7;color:#15803d;border-color:#86efac}
+.subbtn.off{background:rgba(255,255,255,.08);color:#fca5a5;border-color:rgba(252,165,165,.45)}
+.subbtn:hover{filter:brightness(1.05)}
+body.embed .top a[href="/"]{display:none}
+body.embed .top{border-radius:12px 12px 0 0}
+.nrow{font-size:12.5px;color:#475569;font-weight:700;margin:2px 0 9px;display:flex;align-items:center;gap:8px}
+.ncnt{display:inline-flex;gap:6px}
+.nc{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800;color:#64748b;background:#fff}
+.nc.on{background:var(--cyan-bg);color:var(--cyan);border-color:var(--cyan)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.7fr 1fr;gap:20px}
+.ed{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase;margin-bottom:4px}
+.art{border-bottom:1px solid var(--line);padding:16px 0}.art:first-of-type{padding-top:6px}
+.arttop{display:flex;align-items:flex-start;gap:10px}
+.tag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;display:inline-block;background:#e0f2fe;color:#0369a1}
+.art h2{font-size:24px;font-weight:900;margin:5px 0 8px;line-height:1.25}
+.art .snip{font-size:14.5px;color:#27384d;line-height:1.7}
+.art .meta{font-size:11.5px;color:var(--mut);margin:9px 0}
+.pubfoot{display:flex;align-items:center;gap:7px;justify-content:flex-end;margin-top:8px;font-size:11px;color:#94a3b8;font-weight:700}
+.new{display:inline-flex;align-items:center;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:900;line-height:1;padding:4px 7px;letter-spacing:.02em}
+.btn{background:var(--navy2);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer;min-height:42px}
+.art .open{padding:8px 15px;min-height:0;font-size:13px}
+.star{margin-left:auto;font-size:24px;line-height:1;cursor:pointer;color:#cbd5e1;user-select:none}.star.on{color:var(--star)}
+.waiting{font-size:13px;color:#94a3b8;padding:6px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-bottom:15px}
+.box .l{font-weight:800;font-size:13.5px;color:var(--navy);margin-bottom:10px}
+.req textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.req .save{background:var(--amber);margin-top:11px}
+.khint{color:#94a3b8;font-size:12px;margin:-2px 0 9px;line-height:1.5}
+.kwrow{display:flex;gap:8px}
+.kwrow input{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;font-family:inherit}
+.kwrow .kadd{padding:9px 14px;min-height:0}
+#kwChips .chip b{font-weight:800}
+.kstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+.kstat .knm{font-weight:800;font-size:13px;min-width:64px}
+.kstat .kok{font-size:12px;font-weight:800;color:#0e7490}
+.kstat .kno{font-size:12px;font-weight:800;color:#b91c1c}
+.kstat .kws{flex-basis:100%;color:#94a3b8;font-size:11.5px}
+.btabs{display:flex;gap:6px;margin-bottom:10px}
+.btab{font-size:12px;font-weight:800;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--mut)}
+.btab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pr{display:flex;gap:9px;align-items:center;font-size:12.5px;padding:9px 0;border-top:1px solid #eef2f6;cursor:pointer}.pr:first-child{border-top:0}
+.pr .d{font-weight:800;color:var(--navy);width:46px;flex:none}.pr .nm{flex:1}.pr .nm .o{font-size:11px;color:var(--mut)}
+.pr .tm{font-size:10.5px;color:#94a3b8;font-weight:800;align-self:flex-end;margin-left:auto;white-space:nowrap}
+.pr .star{font-size:18px;margin-left:0}
+.empty{font-size:12.5px;color:#94a3b8;padding:12px 0;text-align:center}
+/* admin */
+.adminwrap{max-width:1000px;margin:0 auto;padding:20px}
+.daygrp{margin-bottom:18px}.dayh{background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:10px 10px 0 0}
+.arow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-top:0;padding:11px 15px;cursor:pointer}.arow:hover{background:#f8fafc}
+.arow .who{width:90px;font-weight:800;font-size:13px;color:var(--navy)}.arow .tp{flex:1;font-size:13px}.arow .tp .o{font-size:11.5px;color:var(--mut)}
+.arow .go{color:#cbd5e1;font-size:18px}
+/* modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(11,42,74,.55);z-index:200;padding:18px}
+.modal.on{display:flex;align-items:center;justify-content:center}
+.mbox{background:#fff;border-radius:14px;width:100%;max-width:920px;height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mbar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:800;font-size:14px}
+.mbar .mfull{margin-left:auto;cursor:pointer;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:5px 11px}
+.mbar .mx{margin-left:14px;cursor:pointer;font-size:18px}
+.mbox iframe{flex:1;border:0;width:100%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0b2a4a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:.2s;z-index:300}
+.toast.on{opacity:1}
+@media(max-width:780px){.wrap{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top">🌅 모닝<b>논문</b><a href="/">← 홈</a><a href="/morning/help">❓ 도움말</a><button class="subbtn off" id="subbtn" onclick="toggleSub()" title="모닝논문 받기/끄기">…</button><span class="me" id="me">…</span></div>
+<div id="root"></div>
+<div class="modal" id="modal"><div class="mbox"><div class="mbar"><span id="mtitle">보고서</span><a class="mfull" onclick="fullM()">⛶ 전체화면</a><span class="mx" onclick="closeM()">✕</span></div><iframe id="mframe" src="about:blank"></iframe></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var S=null, BOARDFAV=false, CURPID=null;
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600);}
+function openM(pid,title){CURPID=pid;document.getElementById('mtitle').textContent=title||'보고서';document.getElementById('mframe').src='/morning/report/'+pid;document.getElementById('modal').classList.add('on');}
+function openPersonal(rid,title){CURPID='personal:'+rid;document.getElementById('mtitle').textContent=title||'내 요청 브리핑';document.getElementById('mframe').src='/morning/report?rid='+encodeURIComponent(rid);document.getElementById('modal').classList.add('on');}
+function fullM(){if(!CURPID)return;if(String(CURPID).indexOf('personal:')===0)window.open('/morning/report?rid='+encodeURIComponent(String(CURPID).slice(9)),'_blank');else window.open('/morning/report/'+CURPID,'_blank');}
+function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('mframe').src='about:blank';}
+function isFav(pid){return S&&S.favs&&S.favs.indexOf(pid)>=0;}
+function star(pid,el,ev){if(ev)ev.stopPropagation();fetch('/api/morning/star',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({pubId:pid})}).then(r=>r.json()).then(j=>{if(j.starred){if(S.favs.indexOf(pid)<0)S.favs.push(pid);}else{S.favs=S.favs.filter(x=>x!=pid);}el.classList.toggle('on',j.starred);if(BOARDFAV)renderBoard();});}
+function dlabel(d){return d?d.slice(5):'';}
+function pubTime(p){var s=(p&&p.createdAt)||'';return s.length>=16?s.slice(5,16):(s||'');}
+function isNewPub(p){return !!(p&&p.createdAt&&S&&S.today&&p.createdAt.slice(0,10)===S.today);}
+function pubFoot(p){return '<div class="pubfoot">'+(isNewPub(p)?'<span class="new">NEW</span>':'')+'<span>'+esc(pubTime(p))+'</span></div>';}
+function renderSub(){var b=document.getElementById('subbtn');if(!b)return;var on=!!(S&&S.subscribed);b.className='subbtn '+(on?'on':'off');b.textContent=on?'🔔 모닝논문 받는 중 · 끄기':'🔕 모닝논문 꺼짐 · 신청하기';}
+function toggleSub(){var on=!!(S&&S.subscribed);var want=!on;if(on&&!confirm('모닝논문 스크랩을 끄면, 앞으로 새 브리핑을 만들지 않습니다. 끌까요?'))return;var b=document.getElementById('subbtn');if(b)b.textContent='…';fetch('/api/morning/subscribe',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:want})}).then(r=>r.json()).then(j=>{if(S)S.subscribed=j.subscribed;renderSub();}).catch(()=>renderSub());}
+function load(){fetch('/api/morning/state',{credentials:'same-origin'}).then(r=>{if(r.status===401){location.href='/login';return null;}return r.json();}).then(s=>{if(!s)return;S=s;document.getElementById('me').textContent=(s.me.name||'')+(s.is_admin?' · 관리자':' · 연구원');renderSub();s.is_admin?renderAdmin():renderResearcher();});}
+
+function renderResearcher(){
+  var assigned=S.assigned||[], today=S.today_pubs||[];
+  var byslug={}; today.forEach(p=>byslug[p.slug]=p);
+  var arts='<div class="ed">오늘의 브리핑 · '+esc(S.today)+'</div>';
+  var pr=S.personal_latest;
+  if(pr){
+    var st=pr.status||'';
+    var title=pr.title_topic||'내 요청 브리핑';
+    arts+='<div class="art" style="border-left:4px solid #1f4f82"><div class="arttop"><span class="tag">내 요청</span>'
+      +(st==='ready'?'<span class="new">READY</span>':st==='running'?'<span class="new">생성 중</span>':st==='failed'?'<span class="new" style="background:#fee2e2;color:#b91c1c">실패</span>':'')+'</div>'
+      +'<h2>'+esc(title)+'</h2><div class="snip">'+esc((pr.intent||'').split("\\n")[0])+'</div>'
+      +'<div class="meta">'+esc((pr.updated_at||pr.created_at||'').slice(5,16))+'</div>'
+      +(st==='ready'?'<button class="btn open" onclick="openPersonal(&quot;'+esc(pr.id)+'&quot;,&quot;'+esc(title)+'&quot;)">내 요청 브리핑 열기 →</button>':st==='failed'?'<div class="waiting">'+esc(pr.error_text||'생성 실패')+'</div>':'<div class="waiting">밤사이 생성 중입니다. 잠시 후 새로고침하면 열 수 있습니다.</div>')+'</div>';
+  }else{
+    arts+='<div class="art"><h2 style="color:#94a3b8">아직 개인 브리핑이 없습니다</h2><div class="waiting">오른쪽에 내일 보고 싶은 주제를 저장하면 새벽에 개인화 브리핑이 생성됩니다.</div></div>';
+  }
+  var chips=['오늘 거 이어서','더 좁게','더 넓게','이 계열 더','새 주제'];
+  var kws=(S.interest||[]);
+  var side='<div class="box req"><div class="l">🏷️ 내 관심 키워드</div>'
+    +'<div class="khint">한 번 적어두면 매일 새벽 이 키워드로 논문을 찾아 드립니다.</div>'
+    +'<div class="kwrow"><input id="kwInput" placeholder="예: diffusion policy" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addKw();}"><button class="btn kadd" onclick="addKw()">추가</button></div>'
+    +'<div class="chips" id="kwChips">'+kws.map(kwChip).join('')+'</div></div>'
+    +'<div class="box req"><div class="l">✏️ 내일은 뭘 볼까? <span style="font-weight:600;color:#94a3b8;font-size:12px">(그날만)</span></div>'
+    +'<div class="nrow">몇 편? <span class="ncnt" id="nCnt">'+[1,2,3].map(n=>'<span class="nc'+(n==2?' on':'')+'" data-n="'+n+'" onclick="pickN(this)">'+n+'편</span>').join('')+'</span></div>'
+    +'<textarea id="nextText" placeholder="원하는 주제·키워드를 자유롭게… (특정 논문 제목이나 arXiv 링크를 넣으면 그 논문만 정리)"></textarea>'
+    +'<div class="chips" id="nextChips">'+chips.map((c,i)=>'<span class="chip'+(i==0?' on':'')+'" onclick="this.classList.toggle(\'on\')">'+esc(c)+'</span>').join('')+'</div>'
+    +'<button class="btn save" onclick="saveNext()">내일 요청 저장</button></div>'
+    +'<div class="box"><div class="l">🗂️ 날짜별 보기</div>'
+    +'<div class="btabs"><span class="btab on" id="bt0" onclick="setBoard(false)">전체</span><span class="btab" id="bt1" onclick="setBoard(true)">⭐ 즐겨찾기</span></div>'
+    +'<div id="board"></div></div>';
+  document.getElementById('root').innerHTML='<div class="wrap"><div class="reader">'+arts+'</div><div class="side">'+side+'</div></div>';
+  // prefill next
+  var nx=(S.next||{})['']||Object.values(S.next||{})[0];
+  if(nx&&nx.text)document.getElementById('nextText').value=nx.text;
+  var n=(nx&&nx.n)||2;
+  var nc=document.querySelector('#nCnt .nc[data-n="'+n+'"]');
+  if(nc){[].forEach.call(document.querySelectorAll('#nCnt .nc'),function(c){c.classList.remove('on');});nc.classList.add('on');}
+  renderBoard();
+}
+function pickN(el){[].forEach.call(el.parentNode.children,function(c){c.classList.remove('on');});el.classList.add('on');}
+function setBoard(fav){BOARDFAV=fav;document.getElementById('bt0').classList.toggle('on',!fav);document.getElementById('bt1').classList.toggle('on',fav);renderBoard();}
+function renderBoard(){
+  var rec=(S.recent||[]).filter(p=>!BOARDFAV||isFav(p.id));
+  var el=document.getElementById('board');
+  if(!rec.length){el.innerHTML='<div class="empty">'+(BOARDFAV?'⭐ 별표한 브리핑이 여기 모입니다':'아직 올라온 브리핑이 없습니다')+'</div>';return;}
+  el.innerHTML=rec.map(function(p){
+    var sub=S.is_admin?('담당: '+(((S.__who||{})[p.slug]||[]).join(', ')||'-')):p.title;
+    return '<div class="pr" onclick="openM(\''+p.id+'\',\''+esc(p.topic)+'\')"><span class="d">'+esc(dlabel(p.date))+'</span>'
+    +'<span class="nm">'+esc(p.topic)+'<div class="o">'+esc(sub)+'</div></span>'+(isNewPub(p)?'<span class="new">NEW</span>':'')+'<span class="tm">'+esc(pubTime(p))+'</span>'
+    +'<span class="star '+(isFav(p.id)?'on':'')+'" onclick="star(\''+p.id+'\',this,event)">★</span></div>';}).join('');
+}
+function kwChip(k){return '<span class="chip on" data-kw="'+esc(k)+'">'+esc(k)+' <b onclick="rmKw(this)" style="margin-left:5px;cursor:pointer;opacity:.7">✕</b></span>';}
+function curKws(){return [].slice.call(document.querySelectorAll('#kwChips .chip')).map(c=>c.getAttribute('data-kw'));}
+function addKw(){var i=document.getElementById('kwInput');var v=(i.value||'').trim();if(!v)return;var cur=curKws();if(cur.indexOf(v)<0)cur.push(v);i.value='';saveKw(cur);}
+function rmKw(b){var k=b.parentNode.getAttribute('data-kw');saveKw(curKws().filter(function(x){return x!=k;}));}
+function saveKw(cur){document.getElementById('kwChips').innerHTML=cur.map(kwChip).join('');if(S)S.interest=cur;
+  fetch('/api/morning/interest',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:cur})}).then(r=>r.json()).then(j=>{if(S&&j.keywords)S.interest=j.keywords;toast('관심 키워드 저장됨 ✓');}).catch(function(){});}
+function kwStatBox(){
+  var iall=S.interest_all||{}, un=S.users||{};
+  var ids=Object.keys(un).sort(function(a,b){var na=(iall[a]||[]).length,nb=(iall[b]||[]).length;if((na>0)!=(nb>0))return na-nb;return (un[a]||'').localeCompare(un[b]||'');});
+  if(!ids.length)return '';
+  var done=ids.filter(function(u){return (iall[u]||[]).length;}).length;
+  var rows=ids.map(function(uid){var ks=iall[uid]||[];return '<div class="kstat"><span class="knm">'+esc(un[uid])+'</span>'+(ks.length?'<span class="kok">✓ '+ks.length+'개</span>':'<span class="kno">아직</span>')+(ks.length?'<div class="kws">'+ks.map(function(k){return esc(k);}).join(', ')+'</div>':'')+'</div>';}).join('');
+  return '<div class="box"><div class="l">🏷️ 키워드 등록 현황 <span style="font-weight:600;color:#94a3b8;font-size:12px">('+done+'/'+ids.length+'명)</span></div>'+rows+'</div>';
+}
+function saveNext(){
+  var text=document.getElementById('nextText').value.trim();
+  var chips=[].slice.call(document.querySelectorAll('#nextChips .chip.on')).map(c=>c.textContent);
+  var nEl=document.querySelector('#nCnt .nc.on');var n=nEl?parseInt(nEl.getAttribute('data-n')):2;
+  fetch('/api/morning/next',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,chips:chips,n:n})}).then(r=>r.json()).then(()=>toast('내일 요청 저장됨 ✓ ('+n+'편)'));
+}
+
+function renderAdmin(){
+  var pubs=S.all_pubs||[], users=S.users||{}, assign=S.assign_all||{};
+  var slug2users={};Object.keys(assign).forEach(uid=>{(assign[uid]||[]).forEach(sl=>{(slug2users[sl]=slug2users[sl]||[]).push(users[uid]||uid);});});
+  S.__who=slug2users; S.recent=pubs;   // 관리자도 같은 C 형태(reader+board), board 는 전체
+  var whoOf=function(sl){return (slug2users[sl]||[]).join(', ')||'(미배정)';};
+  var today=pubs.filter(p=>p.date===S.today);
+  var personal=S.personal_today||[];
+  var arts='<div class="ed">오늘 개인화 생성 · 전체 (관리자)</div>';
+  if(!personal.length)arts+='<div class="waiting">오늘 생성된 개인화 브리핑이 아직 없습니다.</div>';
+  personal.forEach(function(r){
+    var st=r.status||'', title=r.title_topic||'개인화 브리핑';
+    var badge=st==='ready'?'<span class="new">READY</span>':st==='running'?'<span class="new" style="background:#fef3c7;color:#92400e">생성 중</span>':st==='failed'?'<span class="new" style="background:#fee2e2;color:#b91c1c">실패</span>':'';
+    arts+='<div class="art" style="border-left:4px solid #0e7490"><div class="arttop"><span class="tag">'+esc(r.name||r.user_id)+'</span>'+badge+'</div>'
+      +'<h2>'+esc(title)+'</h2><div class="snip">'+esc((r.intent||'').split("\\n")[0])+'</div>'
+      +'<div class="meta">'+esc((r.updated_at||r.created_at||'').slice(5,16))+' · '+esc(r.user_id||'')+'</div>'
+      +(st==='ready'?'<button class="btn open" onclick="openPersonal(&quot;'+esc(r.id)+'&quot;,&quot;'+esc((r.name||r.user_id)+' · '+title)+'&quot;)">개인화 보고서 열기 →</button>':st==='failed'?'<div class="waiting">'+esc(r.error_text||'생성 실패')+'</div>':'<div class="waiting">생성 중입니다.</div>')
+      +'</div>';
+  });
+  arts+='<div class="ed" style="margin-top:20px">오늘의 공용 브리핑 · 전체 (관리자)</div>';
+  if(!today.length)arts+='<div class="waiting">오늘 발행된 브리핑이 아직 없습니다.</div>';
+  today.forEach(function(p){
+    arts+='<div class="art"><div class="arttop"><span class="tag">'+esc(p.topic)+'</span>'
+      +'<span style="font-size:12px;color:#1f4f82;font-weight:800;margin-left:8px">담당 '+esc(whoOf(p.slug))+'</span>'
+      +'<span class="star '+(isFav(p.id)?'on':'')+'" onclick="star(\''+p.id+'\',this,event)" title="즐겨찾기">★</span></div>'
+      +'<h2>'+esc(p.title)+'</h2><div class="snip">'+esc(p.summary)+'</div><div class="meta">'+esc(p.meta)+'</div>'
+      +'<button class="btn open" onclick="openM(\''+p.id+'\',\''+esc(p.topic)+'\')">전체 보고서 열기 →</button>'+pubFoot(p)+'</div>';
+  });
+  var kws=(S.interest||[]);
+  var side='<div class="box req"><div class="l">🏷️ 내 관심 키워드</div>'
+    +'<div class="khint">한 번 적어두면 매일 새벽 이 키워드로 논문을 찾아 드립니다.</div>'
+    +'<div class="kwrow"><input id="kwInput" placeholder="예: diffusion policy" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addKw();}"><button class="btn kadd" onclick="addKw()">추가</button></div>'
+    +'<div class="chips" id="kwChips">'+kws.map(kwChip).join('')+'</div></div>'
+    +kwStatBox()
+    +'<div class="box"><div class="l">👥 전체 현황 · 날짜별</div>'
+    +'<div class="btabs"><span class="btab on" id="bt0" onclick="setBoard(false)">전체</span><span class="btab" id="bt1" onclick="setBoard(true)">⭐ 즐겨찾기</span></div>'
+    +'<div id="board"></div></div>';
+  document.getElementById('root').innerHTML='<div class="wrap"><div class="reader">'+arts+'</div><div class="side">'+side+'</div></div>';
+  renderBoard();
+}
+if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
+load();
+</script></body></html>

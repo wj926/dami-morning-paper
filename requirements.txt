@@ -1,0 +1,2 @@
+# 표준 라이브러리만 사용합니다 (sqlite3, json, urllib, subprocess, pathlib).
+# 실제 보고서 생성에는 codex CLI 가 필요합니다: https://github.com/openai/codex

@@ -1,0 +1,11 @@
+[Unit]
+Description=모닝논문 새벽 자동생성 (키워드 기반)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# 설치 위치에 맞게 경로 수정
+WorkingDirectory=/path/to/dami-morning-paper
+ExecStart=/usr/bin/python3 /path/to/dami-morning-paper/cron.py
+TimeoutStartSec=10800

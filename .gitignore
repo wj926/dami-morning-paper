@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+morning.db
+reports/
+cron_logs/
+*.lock
+.morning_cron.lock
+assets/figures/_cache/

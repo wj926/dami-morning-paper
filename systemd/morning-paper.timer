@@ -1,0 +1,9 @@
+[Unit]
+Description=모닝논문 매일 새벽 2시 자동생성 트리거
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
